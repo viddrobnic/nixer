@@ -81,6 +81,12 @@
 
   security.sudo.wheelNeedsPassword = true;
 
+  # Sops
+  # Post-quantum age key, generated manually with `age-keygen -pq`.
+  sops.age.keyFile = "/var/lib/sops-nix/key.txt";
+  sops.age.sshKeyPaths = [ ];
+  sops.gnupg.sshKeyPaths = [ ];
+
   # Virtualisation
   virtualisation = {
     containers.enable = true;
