@@ -404,11 +404,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794780333,
-        "narHash": "sha256-TJa/SZJaiIE7ZXtbazG+PZp6hHeOjq+g5tjqL6JKpWQ=",
+        "lastModified": 1794785671,
+        "narHash": "sha256-zPs7pgwXfrjDAdKAxna9ja8LDmYi/mNo+90qgRNqd6k=",
         "ref": "master",
-        "rev": "26431a630006ff32dd2ca746822dea3acf8a7ef3",
-        "revCount": 153,
+        "rev": "fd0deb31288cd0f7a3dd30e64e95c91622dc957f",
+        "revCount": 154,
         "type": "git",
         "url": "ssh://forgejo@git.drobnic.dev:2222/viddrobnic/website.git"
       },
