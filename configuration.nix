@@ -64,6 +64,7 @@
     neovim
     btop
     git
+    age
     pkgsUnstable.jujutsu
   ];
 
