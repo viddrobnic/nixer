@@ -48,7 +48,7 @@ in
     description = "Sparovec service";
     wantedBy = [ "multi-user.target" ];
 
-    requires = [ "sparovec.service" ];
+    requires = [ "sparovec-migrate.service" ];
     after = [
       "network.target"
       "sparovec-migrate.service"

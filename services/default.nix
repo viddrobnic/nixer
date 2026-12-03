@@ -10,6 +10,7 @@
     ./lshop.nix
     ./betterapi.nix
     ./reed.nix
+    ./bedrock.nix
   ];
 
   services.website-ssh = {

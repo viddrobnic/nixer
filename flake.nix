@@ -31,6 +31,10 @@
       url = "git+ssh://forgejo@git.drobnic.dev:2222/viddrobnic/reed.git?ref=main";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
+    bedrock = {
+      url = "git+ssh://forgejo@git.drobnic.dev:2222/viddrobnic/bedrock.git?ref=main";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
   };
   outputs =
     inputs@{
@@ -64,6 +68,7 @@
                   sparovec = inputs.sparovec.packages.${system}.default;
                   lshop = inputs.lshop.packages.${system};
                   reed = inputs.reed.packages.${system}.default;
+                  bedrock = inputs.bedrock.packages.${system}.default;
                 })
               ];
             }
