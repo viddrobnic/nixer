@@ -28,6 +28,7 @@
         "plausible-event-data:/var/lib/clickhouse"
         "plausible-event-logs:/var/log/clickhouse-server"
         "/etc/plausible-clickhouse/config.xml:/etc/clickhouse-server/config.d/config.xml:ro"
+        "/etc/plausible-clickhouse/users.xml:/etc/clickhouse-server/users.d/low-resources.xml:ro"
       ];
 
       environment = {
@@ -36,7 +37,7 @@
     };
 
     plausible = {
-      image = "ghcr.io/plausible/community-edition:v3.2.1";
+      image = "ghcr.io/plausible/community-edition:v3.2.2";
       autoStart = true;
       cmd = [
         "sh"
@@ -78,21 +79,6 @@
       <clickhouse>
         <listen_host>0.0.0.0</listen_host>
 
-        <profiles>
-          <default>
-            <!-- https://clickhouse.com/docs/en/operations/settings/settings#max_threads -->
-            <max_threads>1</max_threads>
-            <!-- https://clickhouse.com/docs/en/operations/settings/settings#max_block_size -->
-            <max_block_size>8192</max_block_size>
-            <!-- https://clickhouse.com/docs/en/operations/settings/settings#max_download_threads -->
-            <max_download_threads>1</max_download_threads>
-            <!-- https://clickhouse.com/docs/en/operations/settings/settings#input_format_parallel_parsing -->
-            <input_format_parallel_parsing>0</input_format_parallel_parsing>
-            <!-- https://clickhouse.com/docs/en/operations/settings/settings#output_format_parallel_formatting -->
-            <output_format_parallel_formatting>0</output_format_parallel_formatting>
-          </default>
-        </profiles>
-
         <logger>
           <level>warning</level>
           <console>true</console>
@@ -122,6 +108,32 @@
 
         <!-- https://clickhouse.com/docs/en/operations/server-configuration-parameters/settings#mark_cache_size -->
         <mark_cache_size>524288000</mark_cache_size>
+      </clickhouse>
+    '';
+  };
+
+  environment.etc.plausible-clickhouse-users = {
+    group = "plausible";
+    user = "plausible";
+    target = "plausible-clickhouse/users.xml";
+
+    text = ''
+      <!-- https://clickhouse.com/docs/en/operations/tips#using-less-than-16gb-of-ram -->
+      <clickhouse>
+        <profiles>
+          <default>
+            <!-- https://clickhouse.com/docs/en/operations/settings/settings#max_threads -->
+            <max_threads>1</max_threads>
+            <!-- https://clickhouse.com/docs/en/operations/settings/settings#max_block_size -->
+            <max_block_size>8192</max_block_size>
+            <!-- https://clickhouse.com/docs/en/operations/settings/settings#max_download_threads -->
+            <max_download_threads>1</max_download_threads>
+            <!-- https://clickhouse.com/docs/en/operations/settings/settings#input_format_parallel_parsing -->
+            <input_format_parallel_parsing>0</input_format_parallel_parsing>
+            <!-- https://clickhouse.com/docs/en/operations/settings/settings#output_format_parallel_formatting -->
+            <output_format_parallel_formatting>0</output_format_parallel_formatting>
+          </default>
+        </profiles>
       </clickhouse>
     '';
   };
