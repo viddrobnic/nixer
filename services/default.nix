@@ -9,7 +9,6 @@
     ./forgejo.nix
     ./lshop.nix
     ./betterapi.nix
-    ./radicale.nix
     ./reed.nix
   ];
 

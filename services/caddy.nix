@@ -19,9 +19,6 @@
       "git.viddrobnic.com".extraConfig = ''
         redir https://git.drobnic.dev{uri} 308
       '';
-      "radicale.viddrobnic.com".extraConfig = ''
-        redir https://radicale.drobnic.dev{uri} 308
-      '';
       "rayman.viddrobnic.com".extraConfig = ''
         redir https://rayman.drobnic.dev{uri} 308
       '';
