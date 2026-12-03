@@ -134,6 +134,6 @@
     options = "--delete-older-than 30d";
   };
 
-  # NOTE: Don't change
-  system.stateVersion = "25.11";
+  # NOTE: Don't change without checking output diff
+  system.stateVersion = "26.11";
 }
