@@ -11,6 +11,14 @@ let
   forgejoFooter = pkgs.writeText "extra_links_footer.tmpl" ''
     <a class="item" href="https://drobnic.dev/" rel="me">drobnic.dev</a>
   '';
+  # Injected into <head> of every page. Used for self-hosted Plausible analytics.
+  forgejoHeader = pkgs.writeText "header.tmpl" ''
+    <script async src="https://a.drobnic.dev/js/pa-2J3FWnXkC3wKoEora3iIE.js"></script>
+    <script>
+      window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+      plausible.init()
+    </script>
+  '';
 in
 {
   sops.secrets."forgejo-restic.env" = {
@@ -75,9 +83,13 @@ in
     "d '${forgejo.customDir}/templates' 0750 ${forgejo.user} ${forgejo.group} - -"
     "d '${forgejo.customDir}/templates/custom' 0750 ${forgejo.user} ${forgejo.group} - -"
     "L+ '${forgejo.customDir}/templates/custom/extra_links_footer.tmpl' - - - - ${forgejoFooter}"
+    "L+ '${forgejo.customDir}/templates/custom/header.tmpl' - - - - ${forgejoHeader}"
   ];
 
-  systemd.services.forgejo.restartTriggers = [ forgejoFooter ];
+  systemd.services.forgejo.restartTriggers = [
+    forgejoFooter
+    forgejoHeader
+  ];
 
   ################
   # Runner Setup #
