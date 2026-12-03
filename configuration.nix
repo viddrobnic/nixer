@@ -2,7 +2,6 @@
   config,
   system,
   pkgs,
-  pkgsUnstable,
   ...
 }:
 
@@ -65,7 +64,7 @@
     btop
     git
     age
-    pkgsUnstable.jujutsu
+    jujutsu
   ];
 
   # SSH Server

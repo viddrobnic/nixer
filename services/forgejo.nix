@@ -1,6 +1,5 @@
 {
   pkgs,
-  pkgsUnstable,
   lib,
   config,
   ...
@@ -14,11 +13,6 @@ let
   '';
 in
 {
-  # The forgejo-runner module is only in unstable. It still uses forgejo-runner from stable.
-  imports = [
-    "${pkgsUnstable.path}/nixos/modules/services/continuous-integration/forgejo-runner.nix"
-  ];
-
   sops.secrets."forgejo-restic.env" = {
     sopsFile = ../secrets/forgejo-restic.env;
     format = "dotenv";
