@@ -66,7 +66,7 @@
         config.sops.secrets."plausible.env".path
       ];
 
-      ports = [ "8001:8001" ];
+      ports = [ "127.0.0.1:8001:8001" ];
     };
   };
 

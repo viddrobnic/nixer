@@ -89,6 +89,12 @@
 
   security.sudo.wheelNeedsPassword = true;
 
+  # sops-nix creates ~/.ssh as root when placing the key below, which leaves it
+  # unwritable for the user. Force ownership of it
+  systemd.tmpfiles.rules = [
+    "d ${config.users.users.vidd.home}/.ssh 0700 ${config.users.users.vidd.name} ${config.users.users.vidd.group} -"
+  ];
+
   sops.secrets."vidd-ssh-key" = {
     sopsFile = ./secrets/ssh_key;
     format = "binary";
